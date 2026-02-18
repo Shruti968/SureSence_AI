@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CampaignIQ - AI Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <h1>🚀 CampaignIQ - AI Intelligence Dashboard</h1>
+
+  <div class="stats">
+    <div class="card">
+      <h3>Total Campaigns</h3>
+      <p id="totalCampaigns">0</p>
+    </div>
+
+    <div class="card">
+      <h3>Average Performance</h3>
+      <p id="avgScore">0</p>
+    </div>
+
+    <div class="card">
+      <h3>High Performing</h3>
+      <p id="highPerforming">0</p>
+    </div>
+  </div>
+
+  <h2>Create Campaign</h2>
+
+  <div class="form">
+    <input id="name" placeholder="Campaign Name">
+    <input id="category" placeholder="Category">
+    <input id="reach" type="number" placeholder="Reach">
+    <input id="clicks" type="number" placeholder="Clicks">
+    <input id="conversions" type="number" placeholder="Conversions">
+    <input id="engagement" type="number" placeholder="Engagement">
+    <button onclick="createCampaign()">Analyze Campaign</button>
+  </div>
+
+  <div id="result"></div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+

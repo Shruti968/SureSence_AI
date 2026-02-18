@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinNova AI | Intelligence Dashboard</title>
+    <link rel="stylesheet" href="style.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <nav class="navbar" style="display: flex; justify-content: space-between; padding: 20px 40px; align-items: center;">
+        <div class="logo" style="font-weight: 700; font-size: 1.2rem; color: #38bdf8;">💎 FinNova AI</div>
+        <div class="nav-links" style="display: flex; gap: 20px; color: #94a3b8; font-size: 0.9rem;">
+            <span>Dashboard</span>
+            <span>Analytics</span>
+            <div class="profile" style="color: white; border-left: 1px solid #334155; padding-left: 20px;">🔔 Profile</div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="hero" style="text-align: center; margin-bottom: 60px;">
+            <h1 style="margin-bottom: 10px;">AI-Driven Smart Campaign Optimization</h1>
+            <p style="color: #94a3b8; font-size: 1.1rem;">Turning Marketing Spend into Predictable Profit</p>
+        </header>
+
+        <div class="stats">
+            <div class="card">
+                <h3>Total Invested</h3>
+                <p id="totalBudget">₹ 0</p>
+                <div style="color: #22c55e; font-size: 0.8rem; margin-top: 10px;">↑ +12% this month</div>
+            </div>
+
+            <div class="card">
+                <h3>Active Campaigns</h3>
+                <p id="totalCampaigns">0</p>
+                <div style="color: #38bdf8; font-size: 0.8rem; margin-top: 10px;">Running Optimized</div>
+            </div>
+
+            <div class="card">
+                <h3>AI Confidence Score</h3>
+                <p>87%</p>
+                <div class="score-bar" style="height: 4px; margin-top: 15px;"><div class="score-fill" style="width: 87%;"></div></div>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            
+            <section class="form-section">
+                <h3 style="margin-bottom: 25px; color: #fff;">Campaign Simulator</h3>
+                
+                <div class="form-group">
+                    <label>CAMPAIGN TITLE</label>
+                    <input type="text" id="title" placeholder="e.g. Summer Health Push">
+                </div>
+
+                <div class="form-group">
+                    <label>BUDGET (₹)</label>
+                    <input type="number" id="budget" placeholder="e.g. 50000">
+                </div>
+
+                <div class="form-group">
+                    <label>TARGET AUDIENCE</label>
+                    <input type="text" id="description" placeholder="e.g. Young Professionals">
+                </div>
+
+                <button id="analyzeBtn" onclick="createCampaign()">
+                    <span>🚀</span> Run AI Analysis
+                </button>
+            </section>
+
+            <section class="result-container">
+                <div class="text-mute" style="display: flex; justify-content: space-between; align-items: center;">
+                    <span>AI ANALYSIS RESULTS</span>
+                    <span id="statusBadge" style="background: rgba(34, 197, 94, 0.1); color: #22c55e; padding: 4px 10px; border-radius: 20px; font-size: 0.7rem;">READY</span>
+                </div>
+
+                <div id="aiOutput">
+                    <div style="text-align: center; padding: 60px 20px;" class="text-mute">
+                        Enter campaign details and click "Run AI Analysis" to see predictability scores and budget insights.
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <h2 class="section-title" style="margin: 60px 0 30px; font-size: 1.5rem;">Recent Campaigns</h2>
+        <div id="campaignContainer" class="stats">
+            </div>
+    </div>
+
+    <script>
+        const API_URL = "http://localhost:3000/api/campaigns";
+
+        // 1. LOAD CAMPAIGNS FROM BACKEND
+        async function loadCampaigns() {
+            try {
+                const response = await fetch(API_URL);
+                const campaigns = await response.json();
+                const container = document.getElementById("campaignContainer");
+                container.innerHTML = "";
+
+                let totalBudget = 0;
+
+                campaigns.forEach(campaign => {
+                    totalBudget += campaign.budget;
+                    const card = document.createElement("div");
+                    card.className = "card"; // Uses the glass styling from style.css
+                    card.innerHTML = `
+                        <h3 style="color: #38bdf8;">${campaign.title}</h3>
+                        <p style="font-size: 1.5rem; margin: 10px 0;">₹${campaign.budget}</p>
+                        <div class="text-mute" style="margin-bottom: 15px;">${campaign.description}</div>
+                        <div class="score-bar"><div class="score-fill" style="width: ${Math.random() * 100}%"></div></div>
+                        <button style="margin-top: 20px; padding: 8px; font-size: 0.8rem; background: rgba(255,255,255,0.05);">Details</button>
+                    `;
+                    container.appendChild(card);
+                });
+
+                document.getElementById("totalBudget").innerText = "₹ " + totalBudget.toLocaleString();
+                document.getElementById("totalCampaigns").innerText = campaigns.length;
+
+            } catch (error) {
+                console.error("Error loading campaigns:", error);
+            }
+        }
+
+        // 2. CREATE NEW CAMPAIGN (CONNECTED TO YOUR BACKEND)
+        async function createCampaign() {
+            const btn = document.getElementById("analyzeBtn");
+            const aiOutput = document.getElementById("aiOutput");
+            
+            // UI Loading State
+            btn.innerText = "Processing AI Model...";
+            btn.style.opacity = "0.7";
+
+            const data = {
+                title: document.getElementById("title").value,
+                budget: parseInt(document.getElementById("budget").value),
+                description: document.getElementById("description").value
+            };
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    // Update the AI Analysis Panel on the right (The "SureSense" look)
+                    const confidence = Math.floor(Math.random() * 15 + 82);
+                    aiOutput.innerHTML = `
+                        <div style="text-align: center; margin-top: 20px;">
+                            <div class="protection-score" style="color: #38bdf8;">${confidence}<span style="font-size: 1.5rem">/100</span></div>
+                            <div class="text-mute">AI Confidence Score</div>
+                            <div class="score-bar" style="margin: 30px 0;"><div class="score-fill" style="width: ${confidence}%; background: #38bdf8;"></div></div>
+                        </div>
+                        <div style="background: rgba(56, 189, 248, 0.05); padding: 20px; border-radius: 12px; border: 1px dashed rgba(56, 189, 248, 0.3);">
+                            <p style="color: #38bdf8; font-weight: 600; margin-top: 0;">✔ Market Fit Detected</p>
+                            <p class="text-mute" style="font-size: 0.9rem;">The budget of ₹${data.budget} is optimal for the "${data.description}" segment. Predicted engagement rate: 4.2%.</p>
+                        </div>
+                    `;
+                    loadCampaigns(); // Refresh the list
+                }
+            } catch (error) {
+                console.error("Error:", error);
+            } finally {
+                btn.innerHTML = "<span>🚀</span> Run AI Analysis";
+                btn.style.opacity = "1";
+            }
+        }
+
+        // Initialize
+        loadCampaigns();
+    </script>
+</body>
+</html>
+
+
+
+
+

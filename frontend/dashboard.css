@@ -1,0 +1,135 @@
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #0B1E3F, #1E3A8A);
+    color: white;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 40px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.hero {
+    text-align: center;
+    margin: 40px 0;
+}
+
+.hero h1 {
+    font-size: 32px;
+}
+
+.hero p {
+    opacity: 0.8;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 40px;
+}
+
+.card {
+    background: rgba(255,255,255,0.08);
+    padding: 30px;
+    border-radius: 20px;
+    width: 220px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.green {
+    color: #10B981;
+    font-weight: bold;
+}
+
+.ai-panel {
+    text-align: center;
+    margin: 50px 0;
+}
+
+.ai-box {
+    background: rgba(255,255,255,0.08);
+    padding: 30px;
+    width: 60%;
+    margin: auto;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    line-height: 1.8;
+}
+
+.section-title {
+    text-align: center;
+    margin-top: 60px;
+}
+
+.campaigns {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin: 30px;
+}
+
+.campaign-card {
+    background: white;
+    color: black;
+    padding: 25px;
+    border-radius: 20px;
+    width: 260px;
+    transition: 0.3s;
+}
+
+.campaign-card:hover {
+    transform: scale(1.05);
+}
+
+.progress-bar {
+    background: #e5e7eb;
+    border-radius: 10px;
+    height: 8px;
+    margin: 10px 0;
+    overflow: hidden;
+}
+
+.progress {
+    background: linear-gradient(90deg, #10B981, #059669);
+    height: 100%;
+    transition: width 1s ease-in-out;
+}
+
+.ai-score {
+    font-size: 14px;
+    color: #10B981;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 15px;
+    border: none;
+    background: #1E3A8A;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #0B1E3F;
+}
+
